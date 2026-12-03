@@ -5,6 +5,7 @@ public enum AnimSequenceType
     //Characters
     Idle, IdleLeft, IdleRight, IdleUp,
     MoveLeft, MoveRight, MoveUp, MoveDown,
+    Jump, JumpLeft, JumpRight, JumpUp,
     Attack, AttackLeft, AttackRight, AttackUp,
     Pose, PoseLeft, PoseRight, PoseUp,
     Hit, HitLeft, HitRight, HitUp,

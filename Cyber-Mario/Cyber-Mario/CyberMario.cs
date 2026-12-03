@@ -1,4 +1,8 @@
-﻿using Microsoft.Xna.Framework;
+﻿using CyberMario.Audio;
+using CyberMario.GameStates;
+using CyberMario.Graphics;
+using CyberMario.Input;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
@@ -7,7 +11,9 @@ namespace CyberMario;
 public class CyberMario : Game
 {
     private GraphicsDeviceManager _graphics;
-    private SpriteBatch _spriteBatch;
+    private SpriteBatch _spriteBatch = null!;
+    private GameContext _context = null!;
+    StateManager _stateManager = null!;
 
     public CyberMario()
     {
@@ -18,34 +24,31 @@ public class CyberMario : Game
 
     protected override void Initialize()
     {
-        // TODO: Add your initialization logic here
-
         base.Initialize();
     }
 
     protected override void LoadContent()
     {
+        _stateManager = new StateManager();
         _spriteBatch = new SpriteBatch(GraphicsDevice);
-
-        // TODO: use this.Content to load your game content here
+        _context = new GameContext(
+            Texture: new TextureManager(Content, GraphicsDevice),
+            Input: new PlayerInputs(),
+            States: _stateManager);
+        AudioManager.Initialize(Content);
+        _stateManager.Push(new SandboxState(_context));
     }
 
     protected override void Update(GameTime gameTime)
     {
-        if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
-            Exit();
-
-        // TODO: Add your update logic here
-
+        _stateManager.Update(gameTime);
         base.Update(gameTime);
     }
 
     protected override void Draw(GameTime gameTime)
     {
         GraphicsDevice.Clear(Color.CornflowerBlue);
-
-        // TODO: Add your drawing code here
-
+        _stateManager.Draw(_spriteBatch, gameTime);
         base.Draw(gameTime);
     }
 }

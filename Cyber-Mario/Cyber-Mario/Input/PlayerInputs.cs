@@ -90,7 +90,7 @@ public class PlayerInputs
         if(IsActionHeld(InputAction.MoveDown))
             direction.Y += 1;
         if(IsActionHeld(InputAction.MoveRight))
-            direction.X = 1;
+            direction.X += 1;
         if (IsActionHeld(InputAction.MoveLeft))
             direction.X -= 1;
         return direction;

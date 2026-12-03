@@ -40,6 +40,7 @@ public class AnimationSet
                     rows[i].fps));
         }
         //Using with to reflect existing ones to create bonus sequences.
+        // TODO: Add Jump to this
         if (_clips.ContainsKey(AnimSequenceType.IdleLeft) && !_clips.ContainsKey(AnimSequenceType.IdleRight))
             _clips.Add(AnimSequenceType.IdleRight, _clips[AnimSequenceType.IdleLeft] with
                 {ApplyEffect = _clips[AnimSequenceType.IdleLeft].ApplyEffect ^ SpriteEffects.FlipHorizontally});
@@ -174,6 +175,7 @@ public class AnimationSet
         {
             if(_clips.TryGetValue(type,out clipToReturn!)) break; //The easy way...
             // or... Starting by collapsing directions if needed.
+            // TODO: Add Jump to this
             else if(type is AnimSequenceType.IdleLeft or AnimSequenceType.IdleRight or AnimSequenceType.IdleUp)
                 type = AnimSequenceType.Idle;
             else if(type is AnimSequenceType.MoveLeft or AnimSequenceType.MoveRight or AnimSequenceType.MoveUp)

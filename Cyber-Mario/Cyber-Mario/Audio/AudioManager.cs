@@ -23,7 +23,7 @@ public static class AudioManager
         else
         {
             if(_content == null) throw new System.InvalidOperationException("No content manager");
-            effect = _content.Load<SoundEffect>($"SoundEffects/{name}");
+            effect = _content.Load<SoundEffect>($"sfx/{name}");
             _soundEffects[name] = effect;
             effect.Play(volume, pitch, pan);
         }
@@ -35,7 +35,7 @@ public static class AudioManager
         if (!_music.TryGetValue(name, out song))
         {
             if(_content == null) throw new System.InvalidOperationException("No content manager");
-            song = _content.Load<Song>($"Songs/{name}");
+            song = _content.Load<Song>($"music/{name}");
             _music[name] = song;
         }
         MediaPlayer.Play(song);
