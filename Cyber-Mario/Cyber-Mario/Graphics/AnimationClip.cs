@@ -14,6 +14,7 @@ public record class AnimationClip
     public int Frames { get; init; }
     public int FrameWidth { get; init; }
     public int FrameHeight { get; init; }
+    public Point Origin { get; init; }
     private Point StartPos { get; init;}
     private int FramesPerSec { get; init; }
     public bool Loop { get; init; }
@@ -30,19 +31,20 @@ public record class AnimationClip
         int framesPerSec = 12, 
         bool flipX = false, 
         bool flipY = false,
-        float rotation = 0f)
+        float rotation = 0f,
+        Point? origin = null)
     {
         Texture = texture; //For others to reference, if nothing else.
         Frames = frames;
-        this.StartPos = startPos;
+        StartPos = startPos;
         Loop = loop;
-        this.FramesPerSec = framesPerSec;
-        this.Rotation = rotation;
+        FramesPerSec = framesPerSec;
+        Rotation = rotation;
         if(flipX) ApplyEffect |= SpriteEffects.FlipHorizontally;
         if(flipY) ApplyEffect |= SpriteEffects.FlipVertically;
         FrameWidth = frameWidth;
         FrameHeight = frameHeight;
-
+        Origin = origin ?? new Point(FrameWidth / 2, FrameHeight / 2);
     }
     public Rectangle FrameRectangle(int frameNumber)
     {

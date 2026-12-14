@@ -10,12 +10,12 @@ public class SandboxState : GameState
     {
         _demoAnimator = new SpriteAnimator(
             new(context.Texture.Get("player/player"), 48, 48, false, AnimSequenceType.IdleRight,
-                (AnimSequenceType.IdleRight,    new(0,0),   4, 12, true),
-                (AnimSequenceType.MoveRight,    new(0,48),  6, 12, true),
-                (AnimSequenceType.JumpRight,    new(0,96),  4, 12, true),
-                (AnimSequenceType.HitRight,     new(0,144), 4, 12, true),
-                (AnimSequenceType.DeathRight,   new(0,192), 6, 12, true)),
-            initialAnimType: AnimSequenceType.IdleRight, origin: new(13, 47));
+                (AnimSequenceType.IdleRight,    new(0,0),   4, 12, true, new(13, 47)),
+                (AnimSequenceType.MoveRight,    new(0,48),  6, 12, true, new(13, 47)),
+                (AnimSequenceType.JumpRight,    new(0,96),  4, 12, true, new(13, 47)),
+                (AnimSequenceType.HitRight,     new(0,144), 4, 12, true, new(13, 47)),
+                (AnimSequenceType.DeathRight,   new(0,192), 6, 12, true, new(13, 47))),
+            initialAnimType: AnimSequenceType.IdleRight);
     }
 
     public override void Update(GameTime gameTime)

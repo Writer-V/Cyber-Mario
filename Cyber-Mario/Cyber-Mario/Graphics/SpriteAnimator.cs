@@ -23,11 +23,10 @@ public class SpriteAnimator
 	public float Scale { get; set; }
 	public float Depth { get; set; }
 	public bool IsLoopingAnim => _clip.Loop;
-	protected Vector2 _origin;
 	public event EventHandler<AnimTypeEventArgs>?  FinishedAnim;
 	private AnimSequenceType _playOnceType;
 	public SpriteAnimator(AnimationSet animationSet, float rotation = 0f, float depth = 0f, float scale = 1f,
-		bool centerOrigin = false, AnimSequenceType initialAnimType = AnimSequenceType.Default, Vector2 origin = new())
+		AnimSequenceType initialAnimType = AnimSequenceType.Default)
 	{
 		this._animationSet = animationSet;
 		Rotation = rotation;
@@ -35,9 +34,6 @@ public class SpriteAnimator
 		Scale = scale;
 		_baseSequence = initialAnimType;
 		_clip = animationSet.BestClipFor(_baseSequence);
-		if (centerOrigin) //For sprites that need to turn
-			this._origin = new Vector2(animationSet.FrameWidth / 2f, animationSet.FrameHeight / 2f);
-		else this._origin = origin;
 		_state = PlaybackMode.Play;
 	}
 	protected virtual void BeforeUpdate(float elapsed)
@@ -78,7 +74,7 @@ public class SpriteAnimator
 	public void Draw(SpriteBatch batch, Vector2 pos, Color? color = null)
 	{
 		batch.Draw(
-			_animationSet.Texture, pos, _clip.FrameRectangle(_currentFrame), color ?? Color.White, _clip.Rotation + Rotation, _origin, Scale, _clip.ApplyEffect, Depth);
+			_animationSet.Texture, pos, _clip.FrameRectangle(_currentFrame), color ?? Color.White, _clip.Rotation + Rotation, _clip.Origin.ToVector2(), Scale, _clip.ApplyEffect, Depth);
 	}
 	public void Play(AnimSequenceType type)
 	{

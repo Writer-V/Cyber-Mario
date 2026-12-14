@@ -13,9 +13,8 @@ public class SpriteAnimator<TKey> : SpriteAnimator where TKey : struct, Enum
         public float Depth {get; init;}
         public float Scale {get; init;}
         public bool Center {get; init;}
-        public Vector2 Origin {get; init;}
-        public FullSetDetails(AnimationSet set, float rotation, float depth, float scale, bool center, Vector2 origin)
-        {Set = set; Rotation = rotation; Depth = depth; Scale = scale; Center = center; Origin = origin;}
+        public FullSetDetails(AnimationSet set, float rotation, float depth, float scale)
+        {Set = set; Rotation = rotation; Depth = depth; Scale = scale;}
     }
     public TKey? ActiveSet {get; private set;}
     private Dictionary<TKey, FullSetDetails> _altSets;
@@ -27,13 +26,11 @@ public class SpriteAnimator<TKey> : SpriteAnimator where TKey : struct, Enum
         AnimationSet animationSet, 
         float rotation = 0, 
         float depth = 0, 
-        float scale = 1, 
-        bool centerOrigin = false, 
-        AnimSequenceType initialAnimType = AnimSequenceType.Default, 
-        Vector2 origin = default) : base(animationSet, rotation, depth, scale, centerOrigin, initialAnimType, origin)
+        float scale = 1,
+        AnimSequenceType initialAnimType = AnimSequenceType.Default) : base(animationSet, rotation, depth, scale, initialAnimType)
     {
         _altSets = new Dictionary<TKey, FullSetDetails>();
-        _defaultSet = new(animationSet, rotation, depth, scale, centerOrigin, origin);
+        _defaultSet = new(animationSet, rotation, depth, scale);
     }
     public bool TryAddSet(
         TKey key, 
@@ -45,7 +42,7 @@ public class SpriteAnimator<TKey> : SpriteAnimator where TKey : struct, Enum
         AnimSequenceType initialAnimType = AnimSequenceType.Default,
         Vector2 origin = default)
     {
-        return _altSets.TryAdd(key, new(set, rotation, depth, scale, centerOrigin, origin));
+        return _altSets.TryAdd(key, new(set, rotation, depth, scale));
     }
     public bool TryUseAltSet(TKey key)
     {
@@ -73,8 +70,6 @@ public class SpriteAnimator<TKey> : SpriteAnimator where TKey : struct, Enum
                 Scale = newSet.Scale;
                 _clip = _animationSet.BestClipFor(_baseSequence);
                 if (newSet.Center) //For sprites that need to turn
-                    _origin = new Vector2(_animationSet.FrameWidth / 2f, _animationSet.FrameHeight / 2f);
-                else _origin = newSet.Origin;
                 ActiveSet = _requestedSet;
             }
             _requestedSet = null;
@@ -86,9 +81,6 @@ public class SpriteAnimator<TKey> : SpriteAnimator where TKey : struct, Enum
             Depth = _defaultSet.Depth;
             Scale = _defaultSet.Scale;
             _clip = _animationSet.BestClipFor(_baseSequence);
-            if(_defaultSet.Center)
-                _origin = new Vector2(_animationSet.FrameWidth / 2f, _animationSet.FrameHeight / 2f);
-            else _origin = _defaultSet.Origin;
             _returnToDefaultSet = false;
             ActiveSet = null;
         }

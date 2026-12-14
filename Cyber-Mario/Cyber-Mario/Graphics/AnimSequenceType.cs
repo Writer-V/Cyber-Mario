@@ -2,15 +2,28 @@ namespace CyberMario.Graphics;
 public enum AnimSequenceType
 {
     Default, //For when nothing applies
+
     //Characters
-    Idle, IdleLeft, IdleRight, IdleUp,
+    IdleLeft, IdleRight, IdleUp, IdleDown,
+    IdleUpLeft, IdleUpRight, IdleDownLeft, IdleDownRight,
     MoveLeft, MoveRight, MoveUp, MoveDown,
-    Jump, JumpLeft, JumpRight, JumpUp,
-    Attack, AttackLeft, AttackRight, AttackUp,
-    Pose, PoseLeft, PoseRight, PoseUp,
-    Hit, HitLeft, HitRight, HitUp,
-    Death, DeathLeft, DeathRight, DeathUp,
-    RegularAttack, PowerAttack, ToxicAttack, EvilAttack, SpiritAttack, //Destructive animations
+    MoveUpLeft, MoveUpRight, MoveDownLeft, MoveDownRight,
+    JumpLeft, JumpRight, JumpUp, JumpDown,
+    JumpUpLeft, JumpUpRight, JumpDownLeft, JumpDownRight,
+    MeleeDown, MeleeLeft, MeleeRight, MeleeUp,
+    MeleeUpLeft, MeleeUpRight, MeleeDownLeft, MeleeDownRight,
+    RangedLeft, RangedRight, RangedUp, RangedDown,
+    RangedUpLeft, RangedUpRight, RangedDownLeft, RangedDownRight,
+    DefendLeft, DefendRight, DefendUp, DefendDown,
+    DefendUpLeft, DefendUpRight, DefendDownLeft, DefendDownRight,
+    PoseLeft, PoseRight, PoseUp,PoseDown,
+    PoseUpLeft, PoseUpRight, PoseDownLeft, PoseDownRight,
+    HitLeft, HitRight, HitUp, HitDown,
+    HitUpLeft, HitUpRight, HitDownLeft, HitDownRight,
+    DeathLeft, DeathRight, DeathUp, DeathDown,
+    DeathUpLeft, DeathUpRight, DeathDownLeft, DeathDownRight,
+
+    // Other
     Explosion, DustImpact, //Effects
     Creation //On creation, before regular animations
 }

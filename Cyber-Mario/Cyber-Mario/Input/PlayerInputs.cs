@@ -12,19 +12,52 @@ public class PlayerInputs
     private MouseState _currentMouse = new MouseState();
     private GamePadState _previousGamePad = new GamePadState();
     private GamePadState _currentGamePad = new GamePadState();
-    private readonly Dictionary<InputAction, InputBinding[]> bindings = new()
+    private readonly Dictionary<InputAction, InputBinding[]> _bindings = new()
     {
-        [InputAction.MoveUp]    = new[] {new InputBinding(Keys.Up), new InputBinding(Keys.W), new InputBinding(Buttons.DPadUp), new InputBinding(Buttons.LeftThumbstickUp)},
-        [InputAction.MoveDown]  = new[] {new InputBinding(Keys.Down), new InputBinding(Keys.S), new InputBinding(Buttons.DPadDown), new InputBinding(Buttons.LeftThumbstickDown)},
-        [InputAction.MoveLeft]  = new[] {new InputBinding(Keys.Left), new InputBinding(Keys.A), new InputBinding(Buttons.DPadLeft), new InputBinding(Buttons.LeftThumbstickLeft)},
-        [InputAction.MoveRight] = new[] {new InputBinding(Keys.Right), new InputBinding(Keys.D), new InputBinding(Buttons.DPadRight), new InputBinding(Buttons.LeftThumbstickRight)},
-        [InputAction.Attack]    = new[] {new InputBinding(Keys.Space), new InputBinding(MouseButton.Left), new InputBinding(Buttons.X)},
-        [InputAction.Confirm]   = new[] {new InputBinding(Keys.Enter), new InputBinding(Buttons.Start)},
-        [InputAction.Quit]      = new[] {new InputBinding(Keys.Escape), new InputBinding(Buttons.Back)},
-        [InputAction.Debug]     = new[] {new InputBinding(Keys.F9)},
-        [InputAction.CheatSkip] = new[] {new InputBinding(Keys.F10)}
+        [InputAction.MoveUp] =
+            new[] {new InputBinding(Keys.Up), 
+            new InputBinding(Keys.W), 
+            new InputBinding(Buttons.DPadUp), 
+            new InputBinding(Buttons.LeftThumbstickUp)},
+        [InputAction.MoveDown] =
+            new[] {new InputBinding(Keys.Down), 
+            new InputBinding(Keys.S), 
+            new InputBinding(Buttons.DPadDown), 
+            new InputBinding(Buttons.LeftThumbstickDown)},
+        [InputAction.MoveLeft] =
+            new[] {new InputBinding(Keys.Left), 
+            new InputBinding(Keys.A), 
+            new InputBinding(Buttons.DPadLeft), 
+            new InputBinding(Buttons.LeftThumbstickLeft)},
+        [InputAction.MoveRight] =
+            new[] {new InputBinding(Keys.Right), 
+            new InputBinding(Keys.D), 
+            new InputBinding(Buttons.DPadRight), 
+            new InputBinding(Buttons.LeftThumbstickRight)},
+        [InputAction.Jump] =
+            new[] {new InputBinding(Keys.Space), 
+            new InputBinding(Buttons.A)},
+        [InputAction.Attack] =
+            new[] {new InputBinding(Keys.E), 
+            new InputBinding(MouseButton.Left), 
+            new InputBinding(Buttons.X)},
+        [InputAction.Confirm] =
+            new[] {new InputBinding(Keys.Enter), 
+            new InputBinding(Buttons.Start)},
+        [InputAction.Quit] =
+            new[] {new InputBinding(Keys.Escape), 
+            new InputBinding(Buttons.Back)},
+        [InputAction.Debug] =
+            new[] {new InputBinding(Keys.F9)},
+        [InputAction.CheatSkip] =
+            new[] {new InputBinding(Keys.F10)},
+        [InputAction.ToggleEditor] =
+            new[] {new InputBinding(Keys.F1)},
+        [InputAction.Save] =
+            new[] {new InputBinding(Keys.F5)}
     };
-    public IReadOnlyList<InputBinding> GetBindings(InputAction action) => bindings[action];
+    public IReadOnlyList<InputBinding> GetBindings(InputAction action) => _bindings[action];
+    public Vector2 GetMousePosition() => new(_currentMouse.X, _currentMouse.Y);
     private bool IsInputPressed(InputBinding input)
     {
         return
@@ -45,15 +78,15 @@ public class PlayerInputs
             input.IsDown(_currentMouse) ||
             input.IsDown(_currentGamePad);
     }
-    public bool IsAreaClicked(Rectangle area, int screenScale = 1)
+    public bool IsAreaClicked(Rectangle area)
     {
         return _previousMouse.LeftButton == ButtonState.Pressed && 
             _currentMouse.LeftButton == ButtonState.Released
-            && area.Contains(_currentMouse.Position / screenScale);
+            && area.Contains(_currentMouse.Position);
     }
     public bool IsActionPressed(InputAction action)
     {
-        InputBinding[] actionKeys = bindings[action];
+        InputBinding[] actionKeys = _bindings[action];
         for (int i = 0; i < actionKeys.Length; i++)
         {
             if (IsInputPressed(actionKeys[i]))
@@ -63,7 +96,7 @@ public class PlayerInputs
     }
     public bool IsActionReleased(InputAction action)
     {
-        InputBinding[] actionKeys = bindings[action];
+        InputBinding[] actionKeys = _bindings[action];
         for (int i = 0; i < actionKeys.Length; i++)
         {
             if (IsInputReleased(actionKeys[i]))
@@ -73,7 +106,7 @@ public class PlayerInputs
     }
     public bool IsActionHeld(InputAction action)
     {
-        InputBinding[] actionKeys = bindings[action];
+        InputBinding[] actionKeys = _bindings[action];
         for (int i = 0; i < actionKeys.Length; i++)
         {
             if (IsInputHeld(actionKeys[i]))
@@ -118,7 +151,7 @@ public class PlayerInputs
         ArgumentNullException.ThrowIfNull(newBindings);
         if(newBindings.Length < 1)  //Every action needs at least one key
             return false;
-        foreach (KeyValuePair<InputAction,InputBinding[]> assignedKeys in bindings) //Keys can only be used for one thing
+        foreach (KeyValuePair<InputAction,InputBinding[]> assignedKeys in _bindings) //Keys can only be used for one thing
         {
             if (assignedKeys.Key != action)
             {
@@ -131,7 +164,7 @@ public class PlayerInputs
                 }
             }
         }
-        bindings[action] = (InputBinding[])newBindings.Clone(); //You made it this far, we'll take the new bindings.
+        _bindings[action] = (InputBinding[])newBindings.Clone(); //You made it this far, we'll take the new bindings.
         return true;
     }
 }
