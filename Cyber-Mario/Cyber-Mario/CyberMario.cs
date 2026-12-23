@@ -46,7 +46,7 @@ public class CyberMario : Game
             Screen: _screen,
             Levels: new LevelManager(GetLevelDirectory()));
         AudioManager.Initialize(Content);
-        _stateManager.Push(new SandboxState(_context));
+        _stateManager.Push(new PlayState(_context, "level1"));
     }
 
     private static string GetLevelDirectory()

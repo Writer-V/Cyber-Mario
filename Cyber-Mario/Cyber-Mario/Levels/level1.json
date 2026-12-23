@@ -32,6 +32,6 @@
   "playerStart": { "x": 3, "y": 22 },
   "goal": { "x": 36, "y": 9 },
   "entities": [
-    { "type": "Robot", "x": 25, "y": 22 }
+    { "type": "Robot", "position": { "x": 25, "y": 22 } }
   ]
 }

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using Microsoft.Xna.Framework;
 
 namespace CyberMario.Levels;
 
@@ -12,6 +13,7 @@ public class LevelManager
     {
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         PropertyNameCaseInsensitive = true,
+        IncludeFields = true,
         WriteIndented = true
     };
     private readonly string _directory;
@@ -53,15 +55,15 @@ public class LevelManager
         if (data.Tiles.Length != data.SizeX * data.SizeY)
             throw new InvalidDataException(
                 $"Level '{levelId}' has {data.Tiles.Length} tiles, expected {data.SizeX * data.SizeY}.");
-        ValidateInside(data, levelId, "playerStart", data.PlayerStart.X, data.PlayerStart.Y);
-        ValidateInside(data, levelId, "goal", data.Goal.X, data.Goal.Y);
+        ValidateInside(data, levelId, "playerStart", data.PlayerStart);
+        ValidateInside(data, levelId, "goal", data.Goal);
         foreach (EntityData entity in data.Entities)
-            ValidateInside(data, levelId, $"entity '{entity.Type}'", entity.X, entity.Y);
+            ValidateInside(data, levelId, $"entity '{entity.Type}'", entity.Position);
     }
 
-    private static void ValidateInside(LevelData data, string levelId, string what, int x, int y)
+    private static void ValidateInside(LevelData data, string levelId, string what, Point tile)
     {
-        if (x < 0 || y < 0 || x >= data.SizeX || y >= data.SizeY)
-            throw new InvalidDataException($"Level '{levelId}': {what} at ({x}, {y}) is outside the level.");
+        if (tile.X < 0 || tile.Y < 0 || tile.X >= data.SizeX || tile.Y >= data.SizeY)
+            throw new InvalidDataException($"Level '{levelId}': {what} at ({tile.X}, {tile.Y}) is outside the level.");
     }
 }
