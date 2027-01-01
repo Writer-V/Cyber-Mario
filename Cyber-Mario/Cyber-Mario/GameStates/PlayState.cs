@@ -11,7 +11,7 @@ public class PlayState : GameState
     public PlayState(GameContext context, string levelId) : base(context)
     {
         LevelData data = context.Levels.Load(levelId);
-        _level = new Level(data, context.Texture, context.Screen.TileSize);
+        _level = new Level(data, context.Texture, context.Input, context.Screen.TileSize);
     }
 
     public override void Update(GameTime gameTime)

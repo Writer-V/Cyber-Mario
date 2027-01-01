@@ -36,34 +36,40 @@ public class LevelManager
         string json = File.ReadAllText(GetPath(levelId));
         LevelData data = JsonSerializer.Deserialize<LevelData>(json, _jsonOptions)
             ?? throw new InvalidDataException($"Level '{levelId}' is empty.");
-        Validate(data, levelId);
+        data.Name = levelId;
+        Validate(data);
         return data;
     }
 
-    public void Save(string levelId, LevelData data)
+    public void Save(LevelData data)
     {
-        Validate(data, levelId);
-        File.WriteAllText(GetPath(levelId), JsonSerializer.Serialize(data, _jsonOptions));
+        Validate(data);
+        File.WriteAllText(GetPath(data.Name), JsonSerializer.Serialize(data, _jsonOptions));
     }
 
-    private string GetPath(string levelId) => Path.Combine(_directory, levelId + FileExtension);
+    private string GetPath(string levelId)
+    {
+        if (string.IsNullOrWhiteSpace(levelId) || levelId.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+            throw new InvalidDataException($"Level id '{levelId}' is not a valid filename.");
+        return Path.Combine(_directory, levelId + FileExtension);
+    }
 
-    private static void Validate(LevelData data, string levelId)
+    private static void Validate(LevelData data)
     {
         if (data.SizeX <= 0 || data.SizeY <= 0)
-            throw new InvalidDataException($"Level '{levelId}' has an invalid size {data.SizeX}x{data.SizeY}.");
+            throw new InvalidDataException($"Level '{data.Name}' has an invalid size {data.SizeX}x{data.SizeY}.");
         if (data.Tiles.Length != data.SizeX * data.SizeY)
             throw new InvalidDataException(
-                $"Level '{levelId}' has {data.Tiles.Length} tiles, expected {data.SizeX * data.SizeY}.");
-        ValidateInside(data, levelId, "playerStart", data.PlayerStart);
-        ValidateInside(data, levelId, "goal", data.Goal);
+                $"Level '{data.Name}' has {data.Tiles.Length} tiles, expected {data.SizeX * data.SizeY}.");
+        ValidateInside(data, "playerStart", data.PlayerStart);
+        ValidateInside(data, "goal", data.Goal);
         foreach (EntityData entity in data.Entities)
-            ValidateInside(data, levelId, $"entity '{entity.Type}'", entity.Position);
+            ValidateInside(data, $"entity '{entity.Type}'", entity.Position);
     }
 
-    private static void ValidateInside(LevelData data, string levelId, string what, Point tile)
+    private static void ValidateInside(LevelData data, string what, Point tile)
     {
         if (tile.X < 0 || tile.Y < 0 || tile.X >= data.SizeX || tile.Y >= data.SizeY)
-            throw new InvalidDataException($"Level '{levelId}': {what} at ({tile.X}, {tile.Y}) is outside the level.");
+            throw new InvalidDataException($"Level '{data.Name}': {what} at ({tile.X}, {tile.Y}) is outside the level.");
     }
 }

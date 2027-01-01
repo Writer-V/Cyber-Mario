@@ -1,5 +1,6 @@
 using System.IO;
 using CyberMario.Graphics;
+using CyberMario.Input;
 using CyberMario.Levels;
 using Microsoft.Xna.Framework;
 
@@ -8,11 +9,13 @@ namespace CyberMario.Entities;
 public class EntityFactory
 {
     private readonly TextureManager _textures;
+    private readonly PlayerInputs _input;
     private readonly int _tileSize;
 
-    public EntityFactory(TextureManager textures, int tileSize)
+    public EntityFactory(TextureManager textures, PlayerInputs input, int tileSize)
     {
         _textures = textures;
+        _input = input;
         _tileSize = tileSize;
     }
 
@@ -20,7 +23,7 @@ public class EntityFactory
         new AnimationSet(textures.Get("player/player"), 48, 48, false, AnimSequenceType.IdleRight,
                 (AnimSequenceType.IdleRight,  new(0, 0),   4, 12, true, new(13, 47)),
                 (AnimSequenceType.MoveRight,  new(0, 48),  6, 12, true, new(13, 47)),
-                (AnimSequenceType.JumpRight,  new(0, 96),  4, 12, true, new(13, 47)),
+                (AnimSequenceType.JumpRight,  new(0, 96),  4, 12, false, new(13, 47)),
                 (AnimSequenceType.HitRight,   new(0, 144), 2, 12, true, new(13, 47)),
                 (AnimSequenceType.DeathRight, new(0, 192), 6, 12, false, new(13, 47)));
     
@@ -32,7 +35,7 @@ public class EntityFactory
                 (AnimSequenceType.HitRight,   new(0, 384), 2, 12, true, new(27, 95)),
                 (AnimSequenceType.DeathRight, new(0, 480), 6, 12, false, new(27, 95) ));
 
-    public Player CreatePlayer(Point tile) => Place(new Player(CreatePlayerAnimations(_textures)), tile);
+    public Player CreatePlayer(Point tile) => Place(new Player(CreatePlayerAnimations(_textures), _input), tile);
 
     public Goal CreateGoal(Point tile) => Place(new Goal(_textures), tile);
 

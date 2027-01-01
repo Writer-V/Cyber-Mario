@@ -11,4 +11,12 @@ public abstract class Actor : AnimatedGameObject
     public Actor(AnimationSet animations) : base(animations)
     {
     }
+
+    public virtual void OnWallHit()
+    {
+    }
+
+    public virtual void OnLedgeAhead()
+    {
+    }
 }
